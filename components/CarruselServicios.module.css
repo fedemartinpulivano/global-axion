@@ -1,0 +1,338 @@
+.carousel {
+  margin-top: clamp(0.85rem, 2.3vw, 2rem);
+}
+
+.toolbar {
+  display: flex;
+  min-height: 1.25rem;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 38rem;
+  margin: 0.25rem auto 0;
+  color: var(--color-body);
+  font-size: clamp(0.75rem, 2.9vw, 0.875rem);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.hint span {
+  color: var(--color-action);
+  font-size: 1.125rem;
+}
+
+.counter {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.shelf {
+  --cover-width: clamp(9rem, 36vw, 16.5rem);
+  --cover-height: calc(var(--cover-width) * 1.34);
+  position: relative;
+  height: calc(var(--cover-height) + clamp(2.4rem, 6vw, 4.8rem));
+  overflow: hidden;
+  perspective: 1050px;
+  touch-action: pan-y pinch-zoom;
+  isolation: isolate;
+  user-select: none;
+  cursor: grab;
+}
+
+.shelf:active,
+.shelf:active .coverButton {
+  cursor: grabbing;
+}
+
+.shelf::after {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-paper), transparent 7% 93%, var(--color-paper));
+  content: "";
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--cover-width);
+  height: var(--cover-height);
+  margin-top: calc(var(--cover-height) / -2);
+  margin-left: calc(var(--cover-width) / -2);
+  backface-visibility: hidden;
+}
+
+.coverButton {
+  position: relative;
+  display: flex;
+  align-items: end;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: clamp(0.75rem, 1.85vw, 1.45rem);
+  border: 1px solid #26445f;
+  border-radius: 0.55rem;
+  background: var(--color-navy);
+  box-shadow: 7px 11px 23px #102b4233;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.coverButton::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-left: 5px solid #ffffff37;
+  background: linear-gradient(180deg, transparent 32%, #081c31bc 67%, #081c31 100%);
+  content: "";
+}
+
+.coverButton img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.coverTitle {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display), system-ui, sans-serif;
+  width: 100%;
+  font-size: clamp(0.96rem, 2.25vw, 1.86rem);
+  font-weight: 570;
+  line-height: 1.07;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+.coverTitle::before {
+  display: block;
+  width: 1.25rem;
+  height: 2px;
+  margin-bottom: clamp(0.38rem, 0.75vw, 0.6rem);
+  background: var(--color-orange);
+  content: "";
+}
+
+.cover[data-current="true"] .coverButton {
+  border-color: var(--color-navy);
+  box-shadow: 10px 18px 32px #102b4247;
+}
+
+.back:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+.shelf:focus-visible {
+  outline: none;
+}
+
+.shelf:focus-visible .cover[data-current="true"] .coverButton,
+.coverButton:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -5px;
+}
+
+.card {
+  display: grid;
+  grid-template:
+    "back back"
+    "photo title"
+    "photo content" 1fr / minmax(0, 0.82fr) minmax(0, 1.18fr);
+  column-gap: clamp(1.8rem, 5.2vw, 4.9rem);
+  row-gap: clamp(0.8rem, 1.6vw, 1.4rem);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.photo {
+  position: relative;
+  display: grid;
+  grid-area: photo;
+  min-height: 20rem;
+  max-height: 39rem;
+  overflow: hidden;
+  background: var(--color-navy);
+}
+
+.photo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.photo figcaption {
+  z-index: 1;
+  align-self: end;
+  padding: 0.65rem 0.85rem;
+  background: #0b2136e8;
+  color: white;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.photo a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.content {
+  grid-area: content;
+}
+
+.back {
+  display: inline-flex;
+  grid-area: back;
+  justify-self: start;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.back span {
+  color: var(--color-action);
+  font-size: 1.15em;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.detailTitle {
+  grid-area: title;
+  align-self: start;
+  color: var(--color-ink);
+  font-family: var(--font-editorial);
+  font-size: clamp(2.15rem, 4.2vw, 3.9rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.99;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.detailTitle:focus {
+  outline: none;
+}
+
+.description {
+  max-width: 56ch;
+  font-size: clamp(0.975rem, 1.42vw, 1.075rem);
+  line-height: 1.66;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1.3rem clamp(1.15rem, 3vw, 2rem);
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.details p {
+  color: var(--color-ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.13rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.details ul {
+  margin-top: 0.55rem;
+  padding-left: 1rem;
+  list-style: disc;
+}
+
+.details li + li {
+  margin-top: 0.24rem;
+}
+
+.details li::marker {
+  color: var(--color-action);
+}
+
+.contact {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: clamp(1.1rem, 2.55vw, 2rem);
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-blue-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.contact span {
+  color: var(--color-action);
+}
+
+.contact:hover {
+  border-bottom-color: var(--color-action);
+}
+
+.card a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.contact:focus-visible {
+  outline-color: var(--color-blue) !important;
+}
+
+@media (max-width: 639px) {
+  .card {
+    grid-template: "back" "title" "photo" "content" / minmax(0, 1fr);
+    row-gap: 1.1rem;
+  }
+
+  .photo {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .details {
+    gap: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: open-service 280ms var(--ease-out) both;
+  }
+}
+
+@keyframes open-service {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
